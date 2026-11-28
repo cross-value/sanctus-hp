@@ -176,6 +176,8 @@ h1, h2, h3 { font-family: "Zen Maru Gothic", sans-serif; font-weight: 900; line-
 .contact dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; margin: 20px 0 26px; font-size: 15px; }
 .contact dt { font-weight: 700; }
 .contact dd { margin: 0; }
+.contact dd a { color: inherit; font-weight: 700; text-decoration: underline; text-decoration-color: var(--red, #D51819); text-decoration-thickness: 2px; text-underline-offset: 4px; word-break: break-all; }
+.contact dd a:hover, .contact dd a:focus-visible { color: var(--red, #D51819); }
 .contact-town { margin-top: 30px; }
 .contact-town img { width: 100%; max-height: 300px; object-fit: cover; object-position: 50% 18%; }
 
