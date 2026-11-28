@@ -32,5 +32,16 @@
 - 提携先は、提携先から名前を載せる許可を取った先だけ載せる
 - 通販・エアキャビン・リロモール出店支援（載せると決めるまで）
 
+## 自社のドメイン（sanctus.co.jp）での公開
+- ホームページは www.sanctus.co.jp で公開する
+- 順番を守る（先に DNS を変えると、ほかの人にページを乗っ取られるおそれがある）
+  1. GitHub のプロフィールの Settings → Pages → Add a domain に sanctus.co.jp を入れ、表示された TXT レコード（名前 `_github-pages-challenge-maru-001`）をさくらのドメインの設定に追加して確認済みにする。TXT レコードは追加したまま残す
+  2. リポジトリの Settings → Pages → Custom domain に `www.sanctus.co.jp` を入れて保存する
+  3. さくらのドメインの設定で、www の CNAME レコードを `maru-001.github.io.` にする
+  4. 反映（最大24時間）の後、Pages の設定で Enforce HTTPS を有効にする
+- 🔴 ドメインそのもの（sanctus.co.jp・名前が「@」や空欄の行）の A レコードと MX レコードは変えない。info@sanctus.co.jp などのメールは、ドメインそのものの宛先でさくらのサーバーが受けている。ここを GitHub に向けると、会社のメールが届かなくなる
+- `*.sanctus.co.jp` のようなワイルドカードのレコードは作らない
+- DNS の行を消す・書き換える前に、変える前の値を依頼した方に見せる。分からない所は作業を止めて依頼した方に確かめる
+
 ## 検索
 - 公開中のページに `<meta name="robots" content="noindex">` がある間は、検索に載らない。自社のドメインに切り替えて検索に載せるときに外す
